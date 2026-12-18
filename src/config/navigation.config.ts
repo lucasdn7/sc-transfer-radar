@@ -149,6 +149,12 @@ export const navigationConfig: NavGroup[] = [
         href: "/checklist",
         icon: ListChecks,
       },
+      {
+        name: "Portarias de Convênio Simplificado",
+        href: "/portarias/",
+        icon: FileText,
+        external: true,
+      },
     ],
   },
   {
