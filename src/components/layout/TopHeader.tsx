@@ -13,6 +13,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 const publicNavItems = [
   { to: "/", icon: Home, label: "Dashboard" },
+  { to: "/portarias/", icon: FileText, label: "Portarias", external: true },
   { to: "/map", icon: MapPin, label: "Mapa" },
   { to: "/reports", icon: BarChart3, label: "Relatórios" },
 ];
@@ -116,21 +117,20 @@ export function TopHeader() {
         <div className="px-6">
           {/* Desktop Navigation */}
           <div className="hidden lg:flex lg:flex-wrap lg:items-center lg:gap-1">
-            {getNavItems().map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={cn(
-                  "flex items-center space-x-2 px-4 py-3 text-sm font-medium transition-colors border-b-2",
-                  location.pathname === item.to
-                    ? "rounded-full border-[var(--accent-green)] bg-[var(--accent-green)] text-black"
-                    : "rounded-full border-transparent text-muted-foreground hover:bg-accent hover:text-foreground"
-                )}
-              >
-                <item.icon className="h-4 w-4" />
-                <span>{item.label}</span>
-              </Link>
-            ))}
+            {getNavItems().map((item) => {
+              const className = cn(
+                "flex items-center space-x-2 px-4 py-3 text-sm font-medium transition-colors border-b-2",
+                !item.external && location.pathname === item.to
+                  ? "rounded-full border-[var(--accent-green)] bg-[var(--accent-green)] text-black"
+                  : "rounded-full border-transparent text-muted-foreground hover:bg-accent hover:text-foreground"
+              );
+              const content = <><item.icon className="h-4 w-4" /><span>{item.label}</span></>;
+              return item.external ? (
+                <a key={item.to} href={item.to} className={className}>{content}</a>
+              ) : (
+                <Link key={item.to} to={item.to} className={className}>{content}</Link>
+              );
+            })}
             
             <Link
               to="/app-settings"
@@ -150,22 +150,20 @@ export function TopHeader() {
           <SheetContent side="right" className="w-[min(20rem,88vw)] overflow-y-auto p-4 lg:hidden">
             <SheetTitle className="sr-only">Menu principal</SheetTitle>
             <nav aria-label="Navegação principal" className="space-y-1 pt-8">
-              {getNavItems().map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={cn(
-                    "flex items-center space-x-2 px-4 py-2 text-sm font-medium rounded-md transition-colors",
-                    location.pathname === item.to
-                      ? "bg-[var(--accent-green)] text-black"
-                      : "text-muted-foreground hover:bg-accent hover:text-foreground"
-                  )}
-                >
-                  <item.icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                </Link>
-              ))}
+              {getNavItems().map((item) => {
+                const className = cn(
+                  "flex items-center space-x-2 px-4 py-2 text-sm font-medium rounded-md transition-colors",
+                  !item.external && location.pathname === item.to
+                    ? "bg-[var(--accent-green)] text-black"
+                    : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                );
+                const content = <><item.icon className="h-4 w-4" /><span>{item.label}</span></>;
+                return item.external ? (
+                  <a key={item.to} href={item.to} onClick={() => setIsMobileMenuOpen(false)} className={className}>{content}</a>
+                ) : (
+                  <Link key={item.to} to={item.to} onClick={() => setIsMobileMenuOpen(false)} className={className}>{content}</Link>
+                );
+              })}
               
               <Link
                 to="/app-settings"
