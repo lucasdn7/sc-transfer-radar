@@ -151,7 +151,7 @@ export const navigationConfig: NavGroup[] = [
       },
       {
         name: "Portarias de Convênio Simplificado",
-        href: "/portarias/",
+        href: "/portal-portarias.html",
         icon: FileText,
         external: true,
       },
