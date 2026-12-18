@@ -13,7 +13,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 const publicNavItems = [
   { to: "/", icon: Home, label: "Dashboard" },
-  { to: "/portarias/", icon: FileText, label: "Portarias", external: true },
+  { to: "/portal-portarias.html", icon: FileText, label: "Portarias", external: true },
   { to: "/map", icon: MapPin, label: "Mapa" },
   { to: "/reports", icon: BarChart3, label: "Relatórios" },
 ];
