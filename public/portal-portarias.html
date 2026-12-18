@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portarias de Convênio Simplificado · SETUR/SANTUR</title>
+<meta name="description" content="Consulta pública das portarias conjuntas SEF publicadas no Diário Oficial de SC com repasses da SETUR e SANTUR.">
+<style>
+:root{
+  --bg:#f4f6f9;--card:#fff;--ink:#16202e;--mut:#5b6778;--line:#dfe4ec;--brand:#1f4e8c;--brand2:#e8f0fb;
+  --obra:#0f6b4f;--obra-bg:#dff3ea;--evt:#8a4b00;--evt-bg:#fdecd2;--nc:#4b5563;--nc-bg:#e8eaee;
+  --ok:#0f6b4f;--bad:#a4262c;--bad-bg:#fbe3e4;--warn-bg:#fff6d6;--new:#7a1fa2;--new-bg:#f3e1fa;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f141b;--card:#171e28;--ink:#e6ebf2;--mut:#9aa6b8;--line:#2a3441;--brand:#7db0ff;--brand2:#1c2a40;
+  --obra:#6fd3ae;--obra-bg:#14382c;--evt:#f3b462;--evt-bg:#3d2c10;--nc:#b5bdc9;--nc-bg:#272f3b;
+  --ok:#6fd3ae;--bad:#ff8f95;--bad-bg:#3b1a1d;--warn-bg:#3a3414;--new:#e0a8f5;--new-bg:#35173f;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+header.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--mut);font-size:13px}
+.back{display:inline-block;margin-bottom:6px;font-size:13px;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.scan{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px}
+.scan .info b{display:block;font-size:15px}
+.scan .info span{color:var(--mut);font-size:12.5px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:600}
+@media (prefers-color-scheme:dark){.btn{color:#0b1220}}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line);font-weight:500}
+.msg{margin:0 0 14px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--brand2)}
+.msg.err{background:var(--bad-bg);border-color:var(--bad)}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.kpi{padding:12px 14px}
+.kpi .l{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.kpi .v{font-size:21px;font-weight:700;margin-top:2px}
+.kpi .s{color:var(--mut);font-size:12px}
+.filters{padding:12px 14px;margin-bottom:14px;display:grid;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search],select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=search]{flex:1 1 280px;min-width:200px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#0b1220}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);padding:7px 12px}
+.seg button[aria-pressed=true]{background:var(--brand2);color:var(--brand);font-weight:600}
+.count{color:var(--mut);font-size:13px;margin-left:auto}
+.tablewrap{overflow-x:auto;padding:0}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);white-space:nowrap;background:var(--card);position:sticky;top:0}
+th.s{cursor:pointer;user-select:none}
+th.s:hover{color:var(--ink)}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.main{cursor:pointer}
+tr.main:hover td{background:var(--brand2)}
+tr.det td{background:var(--bg);padding:12px 14px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.p-OBRA{background:var(--obra-bg);color:var(--obra)}
+.p-EVENTO{background:var(--evt-bg);color:var(--evt)}
+.p-NC{background:var(--nc-bg);color:var(--nc)}
+.p-bad{background:var(--bad-bg);color:var(--bad)}
+.p-new{background:var(--new-bg);color:var(--new)}
+.p-alt{background:var(--warn-bg);color:var(--ink)}
+.p-ok{background:var(--obra-bg);color:var(--obra)}
+.obj{max-width:420px;color:var(--ink)}
+.obj small{display:block;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px;margin-bottom:10px}
+.grid div span{display:block;color:var(--mut);font-size:11.5px;text-transform:uppercase}
+table.h{min-width:0;font-size:13px}
+table.h th{position:static;background:transparent}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;padding:12px}
+.foot{color:var(--mut);font-size:12.5px;margin:14px 2px 30px}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:640px){.wrap{padding:10px}h1{font-size:18px}.hide-m{display:none}.count{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <a class="back" href="https://transfersc.vercel.app/">← Transferências SC</a>
+      <h1>Portarias de Convênio Simplificado</h1>
+      <div class="sub">Portarias Conjuntas SEF publicadas no Diário Oficial de SC com repasses da SETUR e SANTUR</div>
+    </div>
+  </header>
+
+  <section class="card scan" aria-label="Varredura do Diário Oficial">
+    <div class="info">
+      <b id="scanTitle">Carregando…</b>
+      <span id="scanSub"></span>
+    </div>
+    <button class="btn" id="scanBtn" type="button">Verificar novas portarias</button>
+  </section>
+  <div id="msg" role="status" aria-live="polite"></div>
+
+  <section class="kpis" id="kpis" aria-label="Totais"></section>
+
+  <section class="card filters" aria-label="Filtros">
+    <div class="row">
+      <input type="search" id="q" placeholder="Buscar por processo, município, objeto, título ou nº da portaria…" autocomplete="off">
+      <select id="fMun" aria-label="Município"><option value="">Todos os municípios</option></select>
+      <select id="fAno" aria-label="Ano da publicação"><option value="">Todos os anos</option></select>
+      <select id="fSit" aria-label="Situação">
+        <option value="vigentes">Somente vigentes</option>
+        <option value="excluidos">Somente excluídos</option>
+        <option value="todos">Vigentes e excluídos</option>
+      </select>
+      <select id="fAcao" aria-label="Tipo de portaria">
+        <option value="">Todos os tipos de portaria</option>
+        <option value="INCLUSÃO">Inclusão</option>
+        <option value="ALTERAÇÃO">Alteração</option>
+        <option value="EXCLUSÃO">Exclusão</option>
+      </select>
+      <select id="fCad" aria-label="Cadastro em Transferências SC">
+        <option value="">Cadastro: todos</option>
+        <option value="sim">Já cadastrados</option>
+        <option value="nao">Não cadastrados</option>
+        <option value="div">Categoria diverge do cadastro</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="chips" id="chips" role="group" aria-label="Categoria">
+        <button class="chip" type="button" data-c="" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-c="OBRA" aria-pressed="false">Obras</button>
+        <button class="chip" type="button" data-c="EVENTO" aria-pressed="false">Eventos</button>
+      </div>
+      <div class="seg" id="seg" role="group" aria-label="Visão">
+        <button type="button" data-v="proc" aria-pressed="true">Por processo</button>
+        <button type="button" data-v="pub" aria-pressed="false">Todas as publicações</button>
+      </div>
+      <button class="btn ghost" id="csv" type="button">Exportar CSV</button>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+
+  <section class="card tablewrap">
+    <table id="tbl">
+      <thead id="thead"></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <p class="foot">Fonte: Diário Oficial do Estado de Santa Catarina (Portarias Conjuntas SGG/SEGOV‑SEF, Anexo Único). Os valores são os publicados em portaria e podem diferir dos valores atuais, pois podem ser alterados após a licitação. “Obra” e “Evento” são definidos pelo texto (título e objeto) da portaria mais recente de cada processo, e não pela portaria de inclusão; quando divergem do cadastro em Transferências SC, aparece o aviso “No cadastro”. Os dados exibidos são sempre os da última portaria (inclusão, alteração ou exclusão).</p>
+</div>
+
+<script>
+"use strict";
+const SB = "https://yonisrknsnsrigmgrcvk.supabase.co";
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlvbmlzcmtuc25zcmlnbWdyY3ZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDg1NTQyNzIsImV4cCI6MjA2NDEzMDI3Mn0.XOdf0QUrpyUfj-CeUL-WNaYUZ8LqXu2ZvYNU_pJahVM";
+const H = { apikey: KEY, Authorization: "Bearer " + KEY };
+const PAGE = 50;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const brl = n => n == null ? "—" : Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const brlC = n => {
+  n = Number(n) || 0;
+  return n >= 1e6 ? "R$ " + (n / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + " mi" : brl(n);
+};
+const dt = s => s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : "—";
+const dtHora = s => { const d = new Date(s); return d.toLocaleDateString("pt-BR") + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
+const catCls = c => c === "OBRA" ? "p-OBRA" : c === "EVENTO" ? "p-EVENTO" : "p-NC";
+const catTxt = c => c === "OBRA" ? "Obra" : c === "EVENTO" ? "Evento" : "Outro";
+const acaoTxt = a => a === "INCLUSÃO" ? "Inclusão" : a === "ALTERAÇÃO" ? "Alteração" : "Exclusão";
+const doeUrl = r => `https://portal.doe.sea.sc.gov.br/repositorio/${r.data_publicacao.slice(0, 4)}/${r.data_publicacao.replaceAll("-", "")}/Materias/${r.pub_id}/${r.pub_id}.html`;
+
+let rows = [];      // todas as publicações
+let procs = [];     // um registro por processo (situação atual) com .hist
+let novos = new Set();
+const st = { q: "", mun: "", ano: "", sit: "vigentes", acao: "", cad: "", cat: "", vis: "proc", sort: "data", dir: -1, page: 0, open: new Set() };
+
+/* ---------- dados ---------- */
+async function get(path) {
+  const r = await fetch(SB + "/rest/v1/" + path, { headers: H });
+  if (!r.ok) throw new Error("Erro " + r.status + " ao consultar o banco");
+  return r.json();
+}
+async function carregar() {
+  let all = [], off = 0;
+  for (;;) {
+    const part = await get(`portarias_portal?select=*&order=data_publicacao.desc,pub_id.desc,id.desc&limit=1000&offset=${off}`);
+    all = all.concat(part);
+    if (part.length < 1000) break;
+    off += 1000;
+  }
+  rows = all;
+  const m = new Map();
+  for (const r of rows) { if (!m.has(r.processo)) m.set(r.processo, []); m.get(r.processo).push(r); }
+  procs = [];
+  for (const [p, h] of m) {
+    const atual = h.find(x => x.e_ultima) || h[0];
+    const hist = h.slice().sort((a, b) => (a.data_publicacao + String(a.pub_id).padStart(9, "0")).localeCompare(b.data_publicacao + String(b.pub_id).padStart(9, "0")));
+    const hay = norm([p, atual.municipio, ...h.map(x => [x.titulo, x.objeto, x.portaria].join(" "))].join(" "));
+    procs.push({ ...atual, hist, hay, ano: atual.data_publicacao.slice(0, 4), primeira: hist[0].data_publicacao });
+  }
+  preencherSelects();
+}
+async function carregarVarredura() {
+  const [ok] = await get("portarias_varreduras?select=*&status=eq.ok&order=finalizada_em.desc&limit=1");
+  const [ult] = await get("portarias_varreduras?select=*&order=iniciada_em.desc&limit=1");
+  const maxPub = rows.length ? rows.reduce((a, r) => r.data_publicacao > a ? r.data_publicacao : a, "") : null;
+  if (ok) {
+    $("scanTitle").textContent = "Última varredura: " + dtHora(ok.finalizada_em);
+    $("scanSub").textContent = `${ok.materias_lidas} matérias do DOE conferidas, ${ok.itens_novos} item(ns) novo(s)` + (maxPub ? ` · portaria mais recente publicada em ${dt(maxPub)}` : "");
+  } else {
+    $("scanTitle").textContent = "Ainda não houve varredura pelo portal";
+    $("scanSub").textContent = maxPub ? `Dados carregados até a publicação de ${dt(maxPub)}` : "";
+  }
+  if (ult && ult.status === "erro") $("scanSub").textContent += " · a última tentativa falhou";
+}
+
+/* ---------- filtros ---------- */
+function preencherSelects() {
+  const muns = [...new Set(procs.map(p => p.municipio).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const anos = [...new Set(procs.map(p => p.ano))].sort().reverse();
+  const keepM = $("fMun").value, keepA = $("fAno").value;
+  $("fMun").innerHTML = '<option value="">Todos os municípios</option>' + muns.map(m => `<option>${esc(m)}</option>`).join("");
+  $("fAno").innerHTML = '<option value="">Todos os anos</option>' + anos.map(a => `<option>${a}</option>`).join("");
+  $("fMun").value = keepM; $("fAno").value = keepA;
+}
+function filtrados() {
+  const q = norm(st.q).trim();
+  const termos = q ? q.split(/\s+/) : [];
+  return procs.filter(p => {
+    if (st.sit === "vigentes" && !p.vigente) return false;
+    if (st.sit === "excluidos" && p.vigente) return false;
+    if (st.cat && p.categoria !== st.cat) return false;
+    if (st.acao && (st.vis === "pub" ? !p.hist.some(h => h.acao === st.acao) : p.acao !== st.acao)) return false;
+    if (st.cad === "sim" && !p.cadastro) return false;
+    if (st.cad === "nao" && p.cadastro) return false;
+    if (st.cad === "div" && !(p.cadastro && p.cadastro !== p.categoria)) return false;
+    if (st.mun && p.municipio !== st.mun) return false;
+    if (st.ano && p.ano !== st.ano) return false;
+    return termos.every(t => p.hay.includes(t));
+  });
+}
+const keyFns = {
+  processo: p => p.processo, municipio: p => norm(p.municipio), categoria: p => p.categoria,
+  data: p => p.data_publicacao, valor: p => Number(p.valor_repasse) || 0, portaria: p => (p.portaria_ano || 0) * 1000 + (p.portaria_numero || 0),
+};
+function ordenar(list) {
+  const f = keyFns[st.sort] || keyFns.data;
+  return list.slice().sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * st.dir || a.processo.localeCompare(b.processo); });
+}
+
+/* ---------- desenho ---------- */
+function kpis(list) {
+  const vig = list.filter(p => p.vigente);
+  const soma = (arr, k) => arr.reduce((s, p) => s + (Number(p[k]) || 0), 0);
+  const por = c => vig.filter(p => p.categoria === c);
+  const card = (l, v, s) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  $("kpis").innerHTML =
+    card("Total repassado (vigentes)", brl(soma(vig, "valor_repasse")), `${vig.length} processo(s) vigente(s)`) +
+    card("Obras", brlC(soma(por("OBRA"), "valor_repasse")), `${por("OBRA").length} processo(s)`) +
+    card("Eventos", brlC(soma(por("EVENTO"), "valor_repasse")), `${por("EVENTO").length} processo(s)`) +
+    card("Não cadastrados", brlC(soma(vig.filter(p => !p.cadastro), "valor_repasse")), `${vig.filter(p => !p.cadastro).length} processo(s) a cadastrar`) +
+    card("Contrapartida dos municípios", brlC(soma(vig, "valor_contrapartida")), "valores publicados");
+}
+function th(label, key, cls = "") {
+  const ar = st.sort === key ? (st.dir > 0 ? " ▲" : " ▼") : "";
+  return `<th class="s ${cls}" data-k="${key}">${label}${ar}</th>`;
+}
+function badges(p) {
+  let b = `<span class="pill ${catCls(p.categoria)}">${catTxt(p.categoria)}</span>`;
+  if (!p.cadastro) b += ` <span class="pill p-NC" title="Processo ainda não está em Transferências SC">Não cadastrado</span>`;
+  else if (p.cadastro !== p.categoria) b += ` <span class="pill p-alt" title="A portaria mais recente indica ${catTxt(p.categoria)}, mas o cadastro em Transferências SC o trata como ${catTxt(p.cadastro)}">No cadastro: ${catTxt(p.cadastro)}</span>`;
+  if (novos.has(p.processo)) b += ` <span class="pill p-new">Novo</span>`;
+  return b;
+}
+function detalhe(p, cols) {
+  const h = p.hist.map(x => `<tr>
+    <td>${dt(x.data_publicacao)}</td>
+    <td>${esc(x.portaria)}${x.portaria_inferida ? " *" : ""}</td>
+    <td>${acaoTxt(x.acao)}${x.acao_presumida ? " (presumida)" : ""}</td>
+    <td>${x.acao === "INCLUSÃO" ? "—" : esc(`${x.origem_serie || "SEF"} ${x.origem_numero}/${x.origem_ano}`)}</td>
+    <td class="num">${brl(x.valor_repasse)}</td><td class="num">${brl(x.valor_contrapartida)}</td><td class="num">${brl(x.valor_total)}</td>
+    <td class="num">${brl(x.valor_parcela)}</td><td>${esc(x.parcelas_texto || "—")}</td>
+    <td><a href="${doeUrl(x)}" target="_blank" rel="noopener">Ver no DOE</a></td></tr>`).join("");
+  return `<tr class="det"><td colspan="${cols}">
+    <div class="grid">
+      <div><span>Processo (SGP‑e)</span>${esc(p.processo)}</div>
+      <div><span>Município</span>${esc(p.municipio)}</div>
+      <div><span>Unidade gestora</span>${esc(p.ug_original || p.ug)}</div>
+      <div><span>Modalidade</span>${esc(p.modalidade)}</div>
+      <div><span>Primeira publicação</span>${dt(p.primeira)}</div>
+      <div><span>Publicações</span>${p.hist.length}</div>
+    </div>
+    <p style="margin:0 0 4px"><b>Título:</b> ${esc(p.titulo || "—")}</p>
+    <p style="margin:0 0 10px"><b>Objeto:</b> ${esc(p.objeto || "—")}</p>
+    <div style="overflow-x:auto"><table class="h"><thead><tr><th>Publicação</th><th>Portaria</th><th>Ação</th><th>Altera a</th><th class="num">Repasse</th><th class="num">Contrapartida</th><th class="num">Total</th><th class="num">Parcela</th><th>Parcelas</th><th>Fonte</th></tr></thead><tbody>${h}</tbody></table></div>
+  </td></tr>`;
+}
+const mostraObj = p => p.objeto && norm(p.objeto).replace(/\W/g, "") !== norm(p.titulo).replace(/\W/g, "");
+function desenhar() {
+  const list = ordenar(filtrados());
+  kpis(list);
+  let linhas;
+  if (st.vis === "proc") {
+    $("thead").innerHTML = `<tr><th></th>${th("Processo", "processo")}${th("Município", "municipio")}<th>Objeto</th>${th("Portaria", "portaria")}${th("Publicação", "data")}${th("Repasse", "valor", "num")}</tr>`;
+    linhas = list;
+  } else {
+    $("thead").innerHTML = `<tr><th></th>${th("Processo", "processo")}${th("Município", "municipio")}<th>Objeto</th>${th("Portaria", "portaria")}${th("Publicação", "data")}${th("Repasse", "valor", "num")}</tr>`;
+    linhas = list.flatMap(p => p.hist.slice().reverse().filter(h => !st.acao || h.acao === st.acao).map(h => ({ ...p, ...h, hist: p.hist, vigente: p.vigente, categoria: p.categoria, cadastro: p.cadastro, _pub: true })));
+  }
+  const total = linhas.length, pages = Math.max(1, Math.ceil(total / PAGE));
+  if (st.page >= pages) st.page = pages - 1;
+  const fatia = linhas.slice(st.page * PAGE, st.page * PAGE + PAGE);
+  $("count").textContent = `${list.length} processo(s)` + (st.vis === "pub" ? ` · ${total} publicação(ões)` : "");
+  if (!total) { $("tbody").innerHTML = `<tr><td colspan="7" class="empty">Nenhum resultado para os filtros escolhidos.</td></tr>`; $("pager").innerHTML = ""; return; }
+  $("tbody").innerHTML = fatia.map(p => {
+    const k = p.processo + "|" + (p._pub ? p.pub_id + p.acao + p.id : "");
+    const aberto = st.open.has(k);
+    const ac = ` <span class="pill ${p.acao === "EXCLUSÃO" ? "p-bad" : p.acao === "ALTERAÇÃO" ? "p-alt" : "p-ok"}" title="${p._pub ? "Tipo desta portaria" : "Tipo da portaria mais recente"}">${acaoTxt(p.acao)}</span>`;
+    return `<tr class="main" data-k="${esc(k)}"><td>${aberto ? "▾" : "▸"}</td>
+      <td><b>${esc(p.processo)}</b><br>${badges(p)}${ac}</td>
+      <td>${esc(p.municipio)}</td>
+      <td class="obj">${esc(p.titulo || p.objeto || "—")}${mostraObj(p) ? `<small class="hide-m">${esc(p.objeto.slice(0, 140))}${p.objeto.length > 140 ? "…" : ""}</small>` : ""}</td>
+      <td style="white-space:nowrap">${esc(p.portaria)}</td>
+      <td style="white-space:nowrap">${dt(p.data_publicacao)}</td>
+      <td class="num">${brl(p.valor_repasse)}</td></tr>` + (aberto ? detalhe(p, 7) : "");
+  }).join("");
+  $("pager").innerHTML = pages > 1
+    ? `<button class="btn ghost" id="prev" ${st.page === 0 ? "disabled" : ""}>← Anterior</button><span>Página ${st.page + 1} de ${pages}</span><button class="btn ghost" id="next" ${st.page >= pages - 1 ? "disabled" : ""}>Próxima →</button>`
+    : "";
+}
+
+/* ---------- eventos ---------- */
+$("q").addEventListener("input", e => { st.q = e.target.value; st.page = 0; desenhar(); });
+$("fMun").addEventListener("change", e => { st.mun = e.target.value; st.page = 0; desenhar(); });
+$("fAno").addEventListener("change", e => { st.ano = e.target.value; st.page = 0; desenhar(); });
+$("fSit").addEventListener("change", e => { st.sit = e.target.value; st.page = 0; desenhar(); });
+$("fAcao").addEventListener("change", e => {
+  st.acao = e.target.value; st.page = 0;
+  if (st.acao === "EXCLUSÃO" && st.sit === "vigentes") { st.sit = "todos"; $("fSit").value = "todos"; }
+  desenhar();
+});
+$("fCad").addEventListener("change", e => { st.cad = e.target.value; st.page = 0; desenhar(); });
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  st.cat = b.dataset.c; st.page = 0;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  desenhar();
+});
+$("seg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  st.vis = b.dataset.v; st.page = 0; st.open.clear();
+  document.querySelectorAll("#seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  desenhar();
+});
+$("thead").addEventListener("click", e => {
+  const t = e.target.closest("th.s"); if (!t) return;
+  const k = t.dataset.k;
+  if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = k === "valor" || k === "data" || k === "portaria" ? -1 : 1; }
+  desenhar();
+});
+$("tbody").addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const tr = e.target.closest("tr.main"); if (!tr) return;
+  const k = tr.dataset.k;
+  st.open.has(k) ? st.open.delete(k) : st.open.add(k);
+  desenhar();
+});
+$("pager").addEventListener("click", e => {
+  if (e.target.id === "prev") st.page--; else if (e.target.id === "next") st.page++; else return;
+  desenhar(); window.scrollTo({ top: 0, behavior: "smooth" });
+});
+$("csv").addEventListener("click", () => {
+  const list = ordenar(filtrados());
+  const cab = ["processo", "municipio", "categoria", "cadastro", "situacao", "ultima_acao", "portaria", "data_publicacao", "titulo", "objeto", "valor_repasse", "valor_contrapartida", "valor_total", "valor_parcela", "parcelas", "publicacoes"];
+  const cel = v => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const linhas = list.map(p => [p.processo, p.municipio, p.categoria, p.cadastro || "não cadastrado", p.vigente ? "Vigente" : "Excluído", p.acao, p.portaria, p.data_publicacao, p.titulo, p.objeto,
+    p.valor_repasse, p.valor_contrapartida, p.valor_total, p.valor_parcela, p.parcelas_texto, p.hist.length].map(cel).join(";"));
+  const blob = new Blob(["\ufeff" + cab.join(";") + "\n" + linhas.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "portarias-setur.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* ---------- varredura ---------- */
+$("scanBtn").addEventListener("click", async () => {
+  const btn = $("scanBtn"), box = $("msg");
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Consultando o DOE…';
+  box.innerHTML = '<div class="msg">Consultando o Diário Oficial. Isso pode levar até 1 minuto.</div>';
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 170000);
+  try {
+    const r = await fetch(SB + "/functions/v1/varrer-portarias", {
+      method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ origem: "botao" }), signal: ctl.signal,
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.ok === false) throw new Error(j.erro || "Falha ao consultar o DOE (HTTP " + r.status + ")");
+    if (j.ocupado || j.recente) {
+      box.innerHTML = `<div class="msg">${esc(j.mensagem)}</div>`;
+    } else if (j.novos && j.novos.length) {
+      j.novos.forEach(n => novos.add(n.processo));
+      const itens = j.novos.slice(0, 15).map(n => `<li>${esc(n.processo)} · ${esc(n.municipio)} · ${acaoTxt(n.acao)} · ${brl(n.valor_repasse)} <small>(${esc(n.portaria)}, ${dt(n.data_publicacao)})</small></li>`).join("");
+      box.innerHTML = `<div class="msg"><b>${j.novos.length} item(ns) novo(s) encontrado(s) nas portarias.</b><ul>${itens}</ul>${j.novos.length > 15 ? "<div>…e mais " + (j.novos.length - 15) + ".</div>" : ""}</div>`;
+    } else {
+      box.innerHTML = `<div class="msg">Varredura concluída: nenhuma portaria nova para a SETUR/SANTUR.</div>`;
+    }
+    await carregar(); await carregarVarredura(); desenhar();
+  } catch (e) {
+    box.innerHTML = `<div class="msg err"><b>Não foi possível verificar agora.</b> ${esc(e.name === "AbortError" ? "A consulta demorou demais. Tente novamente em instantes." : e.message)}</div>`;
+  } finally {
+    clearTimeout(to); btn.disabled = false; btn.textContent = "Verificar novas portarias";
+  }
+});
+
+/* ---------- início ---------- */
+(async () => {
+  try {
+    await carregar(); await carregarVarredura(); desenhar();
+  } catch (e) {
+    $("scanTitle").textContent = "Não foi possível carregar os dados";
+    $("scanSub").textContent = e.message;
+  }
+})();
+</script>
+</body>
+</html>
